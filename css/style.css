@@ -1,0 +1,66 @@
+/* ============================================================
+   Our own CSS. It completes Bootstrap with a few custom styles.
+   ============================================================ */
+
+/* --- BODY ---
+   The navbar is fixed at the top and covers the page content.
+   This padding pushes the content down so nothing is hidden. */
+body {
+  padding-top: 56px;
+}
+
+/* --- SMOOTH SCROLL ---
+   When clicking a menu link, the page slides down smoothly
+   instead of jumping. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- FRONT SECTION (wajiha = front page / hero) ---
+   The big welcome area at the top of the page.
+   Dark blue background (like the night sky) and lots of space
+   above and below the text. */
+.wajiha {
+  background-color: #0b1530;
+  padding: 120px 0;
+}
+
+/* Bigger title inside the front section */
+.wajiha h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+/* --- PLANETS (kawkab = planet) ---
+   Every planet is a colored circle.
+   width = height makes a square, and border-radius: 50% turns it into a circle.
+   "margin: 25px auto 0" = 25px on top, centered left/right (auto), 0 at the bottom. */
+.kawkab {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 25px auto 0;
+}
+
+/* --- PLANET COLORS ---
+   Each planet has a second class that only sets its color.
+   Example in HTML: class="kawkab ard" (ard = Earth) */
+.atarid  { background-color: #9e9e9e; }  /* Mercury */
+.zohra   { background-color: #e6b86a; }  /* Venus */
+.ard     { background-color: #2e86de; }  /* Earth */
+.mirrikh { background-color: #d9532b; }  /* Mars */
+.mushtari { background-color: #d8a06a; } /* Jupiter */
+.zohal   { background-color: #e8d28c; }  /* Saturn */
+.uranus  { background-color: #7fd6e0; }  /* Uranus */
+.nibtun  { background-color: #3a4fd1; }  /* Neptune */
+
+/* --- CARD HOVER EFFECT ---
+   "transition" makes the movement smooth (0.3 seconds).
+   When the mouse is over a card, it moves up by 8px. */
+.card {
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
