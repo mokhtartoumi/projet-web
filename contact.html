@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Tells the browser this page is written in HTML5 -->
+<!-- data-bs-theme="dark" turns on Bootstrap's dark theme for the whole page -->
+<html lang="fr" data-bs-theme="dark">
+<head>
+  <!-- Allows the page to display text correctly (accents, etc.) -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Short description used by search engines like Google -->
+  <meta name="description" content="Une question sur l'astronomie ? Écris-nous un message.">
+  <!-- The title shown in the browser tab -->
+  <title>Contact - Astronomie</title>
+
+  <!-- Bootstrap CSS (local file): ready-made styles -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Our own CSS. It comes AFTER Bootstrap so it can override it. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR (qa2ima = menu)
+       Same menu on every page. The link of the current page has the
+       class "active" so it is highlighted.
+       It stays fixed at the top while scrolling (fixed-top).
+       On phones it turns into a hamburger button.
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Astronomie</a>
+
+      <!-- Hamburger button, only visible on small screens.
+           It opens/closes the element with id="qa2ima" -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qa2ima">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- The links list. This part collapses on phones -->
+      <div class="collapse navbar-collapse" id="qa2ima">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="planetes.html">Planètes</a></li>
+          <li class="nav-item"><a class="nav-link" href="univers.html">Univers</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PAGE HEADER (wajiha-sghira = small front page)
+       Title of the page on top of the stars picture.
+       ============================================================ -->
+  <header class="wajiha-sghira text-center text-white">
+    <div class="container">
+      <h1 class="fw-bold">Contact</h1>
+      <p class="lead mb-0">Une question, une idée, un message ? Écris-nous.</p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       CONTACT SECTION
+       Left: information cards. Right: the form (Bootstrap form classes).
+       The form is checked by js/contact.js (function ersalRisala).
+       ============================================================ -->
+  <section id="ittisal" class="py-5">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- Left column: information -->
+        <div class="col-lg-5">
+          <div class="card card-thabit mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Écris-nous</h5>
+              <p class="card-text mb-0">contact@astronomie.example</p>
+            </div>
+          </div>
+          <div class="card card-thabit mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Temps de réponse</h5>
+              <p class="card-text mb-0">À la vitesse de la lumière... ou presque. Disons sous 48 heures.</p>
+            </div>
+          </div>
+          <div class="card card-thabit">
+            <div class="card-body">
+              <h5 class="card-title">Sujets possibles</h5>
+              <p class="card-text mb-0">Une question sur une planète, une idée pour le site, ou juste un bonjour aux extraterrestres.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: the form -->
+        <div class="col-lg-7">
+          <div class="card card-thabit">
+            <div class="card-body p-4">
+
+              <!-- novalidate: we let Bootstrap + our JavaScript do the checking.
+                   needs-validation + was-validated: Bootstrap shows green/red fields. -->
+              <form id="form-contact" class="needs-validation" novalidate onsubmit="ersalRisala(event)">
+
+                <div class="mb-3">
+                  <label for="nom" class="form-label">Ton nom</label>
+                  <input type="text" class="form-control" id="nom" required>
+                  <div class="invalid-feedback">Écris ton nom.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Ton email</label>
+                  <input type="email" class="form-control" id="email" required>
+                  <div class="invalid-feedback">Écris un email valide.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="sujet" class="form-label">Sujet</label>
+                  <select class="form-select" id="sujet" required>
+                    <option value="">Choisis un sujet...</option>
+                    <option>Une question</option>
+                    <option>Une suggestion</option>
+                    <option>Je suis un extraterrestre</option>
+                  </select>
+                  <div class="invalid-feedback">Choisis un sujet.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="message" class="form-label">Ton message</label>
+                  <textarea class="form-control" id="message" rows="5" minlength="10" required></textarea>
+                  <div class="invalid-feedback">Écris un message d'au moins 10 caractères.</div>
+                </div>
+
+                <div class="form-check mb-4">
+                  <input class="form-check-input" type="checkbox" id="robot" required>
+                  <label class="form-check-label" for="robot">Je ne suis pas un robot (les extraterrestres sont acceptés)</label>
+                  <div class="invalid-feedback">Coche cette case pour continuer.</div>
+                </div>
+
+                <button type="submit" class="btn btn-warning btn-lg w-100">Envoyer le message</button>
+                <p class="small text-secondary mt-3 mb-0">Formulaire de démonstration : le message n'est pas réellement envoyé.</p>
+              </form>
+
+              <!-- Thank you message: hidden at the start (d-none), shown by JavaScript -->
+              <div id="shoukran" class="d-none text-center py-4">
+                <h3 class="text-warning">Merci <span id="esm-shoukran"></span> !</h3>
+                <p>Ton message a voyagé à la vitesse de la lumière jusqu'à nous.</p>
+                <button class="btn btn-outline-light" onclick="risalaJadida()">Envoyer un autre message</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (khitam = the end)
+       3 columns: project name, quick links and credits.
+       text-center on phones, text-md-start on computers.
+       ============================================================ -->
+  <footer id="khitam" class="text-white py-4 mt-5">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-md-4">
+          <strong>Astronomie</strong><br>
+          <small class="text-secondary">Un voyage dans le système solaire et au-delà.</small>
+        </div>
+        <div class="col-md-4">
+          <!-- Quick links to the 4 pages -->
+          <a href="index.html" class="text-white me-3">Accueil</a>
+          <a href="planetes.html" class="text-white me-3">Planètes</a>
+          <a href="univers.html" class="text-white me-3">Univers</a>
+          <a href="contact.html" class="text-white">Contact</a>
+        </div>
+        <div class="col-md-4">
+          <small class="text-secondary">
+            Projet réalisé par Mokhtar Toumi. Textures des planètes : planetpixelemporium.com
+            (via le dépôt threex.planets), usage pédagogique.
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript: needed for the hamburger menu, the tabs and the accordion -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

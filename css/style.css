@@ -1,6 +1,19 @@
 /* ============================================================
-   Our own CSS. It completes Bootstrap with a few custom styles.
+   Our own CSS (loaded after Bootstrap, so it can override it).
+   The whole site uses Bootstrap's dark theme (data-bs-theme="dark"
+   on the <html> tag) and we only change a few colors here.
    ============================================================ */
+
+/* --- COLORS ---
+   We replace some Bootstrap color variables so the dark theme
+   looks like the night sky (dark blue instead of grey). */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #070d1f;
+  --bs-body-bg-rgb: 7, 13, 31;
+  --bs-tertiary-bg: #0f1830;
+  --bs-tertiary-bg-rgb: 15, 24, 48;
+  --bs-border-color: #1f2c52;
+}
 
 /* --- BODY ---
    The navbar is fixed at the top and covers the page content.
@@ -10,57 +23,268 @@ body {
 }
 
 /* --- SMOOTH SCROLL ---
-   When clicking a menu link, the page slides down smoothly
-   instead of jumping. */
+   Links that go to a part of the page slide smoothly.
+   scroll-padding-top stops the fixed navbar from hiding titles. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 70px;
 }
 
-/* --- FRONT SECTION (wajiha = front page / hero) ---
-   The big welcome area at the top of the page.
-   Dark blue background (like the night sky) and lots of space
-   above and below the text. */
+/* --- NAVBAR --- darker than Bootstrap's default */
+.navbar {
+  background-color: #050a18;
+  border-bottom: 1px solid #1f2c52;
+}
+
+/* ============================================================
+   HEADERS
+   ============================================================ */
+
+/* --- HOME HEADER (wajiha = front page) ---
+   A dark gradient on top of the stars photo.
+   "cover" makes the image fill the whole area. */
 .wajiha {
-  background-color: #0b1530;
-  padding: 120px 0;
+  background:
+    linear-gradient(rgba(7, 13, 31, 0.35), rgba(7, 13, 31, 1)),
+    url("../images/etoiles.jpg") center / cover;
+  padding: 90px 0 80px;
 }
 
-/* Bigger title inside the front section */
 .wajiha h1 {
   font-size: 3rem;
-  margin-bottom: 15px;
+  font-weight: bold;
 }
 
-/* --- PLANETS (kawkab = planet) ---
-   Every planet is a colored circle.
-   width = height makes a square, and border-radius: 50% turns it into a circle.
-   "margin: 25px auto 0" = 25px on top, centered left/right (auto), 0 at the bottom. */
+/* --- SMALL HEADER (wajiha-sghira) used on the inner pages --- */
+.wajiha-sghira {
+  background:
+    linear-gradient(rgba(7, 13, 31, 0.5), rgba(7, 13, 31, 1)),
+    url("../images/etoiles.jpg") center / cover;
+  padding: 70px 0 50px;
+}
+
+/* --- SECTION TITLES (onwan = title) ---
+   Adds a small yellow line under every title.
+   ::after creates a fake element placed after the title text. */
+.onwan::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ffc107;
+  margin: 12px auto 0;
+}
+
+/* Section with a slightly lighter background (to alternate sections) */
+.khalfiya2 {
+  background-color: #0b1430;
+}
+
+/* ============================================================
+   PLANETS (kawkab = planet)
+   Every planet is a circle filled with a real texture photo.
+   - border-radius: 50% turns the square into a circle
+   - background-size: 200% 100% makes the picture twice as wide
+     as the circle, so only half of it is visible at a time
+   - the animation "dawarane" slides the picture sideways,
+     so the planet looks like it is spinning
+   - box-shadow "inset" adds a dark shade on one side (3D effect)
+   ============================================================ */
 .kawkab {
-  width: 90px;
-  height: 90px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   margin: 25px auto 0;
+  background-repeat: repeat-x;
+  background-size: 200% 100%;
+  box-shadow:
+    inset -18px -8px 35px rgba(0, 0, 0, 0.85),
+    0 0 25px rgba(120, 160, 255, 0.25);
+  animation: dawarane 60s linear infinite;
 }
 
-/* --- PLANET COLORS ---
-   Each planet has a second class that only sets its color.
-   Example in HTML: class="kawkab ard" (ard = Earth) */
-.atarid  { background-color: #9e9e9e; }  /* Mercury */
-.zohra   { background-color: #e6b86a; }  /* Venus */
-.ard     { background-color: #2e86de; }  /* Earth */
-.mirrikh { background-color: #d9532b; }  /* Mars */
-.mushtari { background-color: #d8a06a; } /* Jupiter */
-.zohal   { background-color: #e8d28c; }  /* Saturn */
-.uranus  { background-color: #7fd6e0; }  /* Uranus */
-.nibtun  { background-color: #3a4fd1; }  /* Neptune */
+/* Big version of the planet (home page and planet detail page).
+   min() keeps it smaller on phones (55vw = 55% of the screen width). */
+.kawkab-kabir {
+  width: min(320px, 55vw);
+  height: min(320px, 55vw);
+  margin: 0 auto;
+  box-shadow:
+    inset -45px -20px 80px rgba(0, 0, 0, 0.9),
+    0 0 60px rgba(120, 160, 255, 0.3);
+}
 
-/* --- CARD HOVER EFFECT ---
-   "transition" makes the movement smooth (0.3 seconds).
-   When the mouse is over a card, it moves up by 8px. */
+/* The spinning animation: moves the picture by exactly one picture width,
+   then starts again (the picture repeats, so we don't see the jump). */
+@keyframes dawarane {
+  from { background-position: 0 0; }
+  to   { background-position: 200% 0; }
+}
+
+/* --- PLANET PICTURES ---
+   Each planet has a second class that only sets its picture.
+   Example in HTML: class="kawkab ard" (ard = Earth) */
+.atarid   { background-image: url("../images/mercure.jpg"); }   /* Mercury */
+.zohra    { background-image: url("../images/venus.jpg"); }     /* Venus */
+.ard      { background-image: url("../images/terre.jpg"); }     /* Earth */
+.mirrikh  { background-image: url("../images/mars.jpg"); }      /* Mars */
+.mushtari { background-image: url("../images/jupiter.jpg"); }   /* Jupiter */
+.zohal    { background-image: url("../images/saturne.jpg"); }   /* Saturn */
+.uranus   { background-image: url("../images/uranus.jpg"); }    /* Uranus */
+.nibtun   { background-image: url("../images/neptune.jpg"); }   /* Neptune */
+.shams    { background-image: url("../images/soleil.jpg"); }    /* Sun */
+.qamar    { background-image: url("../images/lune.jpg"); }      /* Moon */
+
+/* The Sun glows more than the planets */
+.shams {
+  box-shadow: 0 0 60px rgba(255, 160, 0, 0.7), inset -15px -8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* --- SATURN'S RING ---
+   ::after draws an ellipse (a rounded empty box) around Saturn
+   and rotate() tilts it. */
+.zohal {
+  position: relative;
+}
+
+.zohal::after {
+  content: "";
+  position: absolute;
+  left: -28%;
+  right: -28%;
+  top: 36%;
+  bottom: 36%;
+  border: 5px solid rgba(232, 210, 140, 0.75);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+/* Smooth movement + shadow when the mouse is over a card */
 .card {
-  transition: transform 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
   transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Cards that must NOT move (used for the form and info boxes) */
+.card-thabit:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================================
+   KEY NUMBERS (arqam = numbers)
+   ============================================================ */
+.arqam {
+  background-color: #0b1430;
+  border-top: 1px solid #1f2c52;
+  border-bottom: 1px solid #1f2c52;
+}
+
+/* Big yellow number (raqm-kabir = big number) */
+.raqm-kabir {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffc107;
+}
+
+/* ============================================================
+   INTRO SCREEN (home page only)
+   A full screen layer shown on top of the page.
+   It has 3 steps. The attribute data-etape (set by JavaScript)
+   changes the colors:
+   step 1 = light (fake portfolio), step 2 = dark red, step 3 = dark blue.
+   ============================================================ */
+#intro {
+  position: fixed;          /* stays on the screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;            /* above the navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050a18;
+  color: white;
+  transition: opacity 0.8s, visibility 0.8s, background-color 0.4s;
+}
+
+/* Step 1: the fake portfolio has a light background */
+#intro[data-etape="1"] {
+  background-color: #f4f6fb;
+  color: #1b2430;
+}
+
+/* Step 2: dark red, like an error */
+#intro[data-etape="2"] {
+  background-color: #1d0509;
+}
+
+/* This class is added by JavaScript at the end: the intro fades out */
+#intro.makhfi {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Round picture with the initials of the fake portfolio */
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Skip button in the bottom right corner */
+.passer {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+/* Progress bar of step 3: goes from 0% to 100% in 1.5 seconds */
+.tamla2 {
+  width: 0;
+  animation: imtila2 1.5s linear forwards;
+}
+
+@keyframes imtila2 {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ============================================================
+   OTHER SMALL STYLES
+   ============================================================ */
+
+/* Timeline of the exploration (univers page) */
+.sana {
+  min-width: 70px;
+}
+
+/* Footer */
+footer {
+  background-color: #050a18;
+  border-top: 1px solid #1f2c52;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ffc107 !important;
 }

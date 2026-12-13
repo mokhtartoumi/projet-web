@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!-- Tells the browser this page is written in HTML5 -->
+<!-- data-bs-theme="dark" turns on Bootstrap's dark theme for the whole page -->
+<html lang="fr" data-bs-theme="dark">
+<head>
+  <!-- Allows the page to display text correctly (accents, etc.) -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Short description used by search engines like Google -->
+  <meta name="description" content="Les 8 planètes du système solaire : clique sur une planète pour voir ses détails, et calcule ton poids sur chacune.">
+  <!-- The title shown in the browser tab -->
+  <title>Les planètes - Astronomie</title>
+
+  <!-- Bootstrap CSS (local file): ready-made styles -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Our own CSS. It comes AFTER Bootstrap so it can override it. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR (qa2ima = menu)
+       Same menu on every page. The link of the current page has the
+       class "active" so it is highlighted.
+       It stays fixed at the top while scrolling (fixed-top).
+       On phones it turns into a hamburger button.
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Astronomie</a>
+
+      <!-- Hamburger button, only visible on small screens.
+           It opens/closes the element with id="qa2ima" -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qa2ima">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- The links list. This part collapses on phones -->
+      <div class="collapse navbar-collapse" id="qa2ima">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="planetes.html">Planètes</a></li>
+          <li class="nav-item"><a class="nav-link" href="univers.html">Univers</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PAGE HEADER (wajiha-sghira = small front page)
+       Title of the page on top of the stars picture.
+       ============================================================ -->
+  <header class="wajiha-sghira text-center text-white">
+    <div class="container">
+      <h1 class="fw-bold">Les 8 planètes</h1>
+      <p class="lead mb-0">Clique sur une planète pour découvrir ses secrets.</p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION 1: THE PLANETS (kawakeb = planets)
+       One Bootstrap card per planet.
+       col-md-6 = 2 cards per row on tablets, col-lg-3 = 4 per row on computers.
+       Each card has a button that opens planete.html for this planet.
+       ============================================================ -->
+  <section id="kawakeb" class="py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Card: Mercure -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab atarid"></div>
+            <div class="card-body">
+              <h5 class="card-title">Mercure</h5>
+              <span class="badge bg-secondary mb-1">1ère planète</span>
+              <span class="badge bg-warning text-dark mb-2">Planète tellurique</span>
+              <p class="card-text">La plus proche du Soleil et la plus petite planète.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 58 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=mercure" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=mercure" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Vénus -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab zohra"></div>
+            <div class="card-body">
+              <h5 class="card-title">Vénus</h5>
+              <span class="badge bg-secondary mb-1">2ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Planète tellurique</span>
+              <p class="card-text">La plus chaude des planètes à cause de son atmosphère épaisse.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 108 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=venus" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=venus" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Terre -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab ard"></div>
+            <div class="card-body">
+              <h5 class="card-title">Terre</h5>
+              <span class="badge bg-secondary mb-1">3ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Planète tellurique</span>
+              <p class="card-text">Notre planète, la seule où on connaît la vie.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 150 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=terre" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=terre" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Mars -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab mirrikh"></div>
+            <div class="card-body">
+              <h5 class="card-title">Mars</h5>
+              <span class="badge bg-secondary mb-1">4ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Planète tellurique</span>
+              <p class="card-text">La planète rouge, couverte de poussière d'oxyde de fer.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 228 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=mars" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=mars" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Jupiter -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab mushtari"></div>
+            <div class="card-body">
+              <h5 class="card-title">Jupiter</h5>
+              <span class="badge bg-secondary mb-1">5ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Géante gazeuse</span>
+              <p class="card-text">La plus grande planète du système solaire.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 778 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=jupiter" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=jupiter" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Saturne -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab zohal"></div>
+            <div class="card-body">
+              <h5 class="card-title">Saturne</h5>
+              <span class="badge bg-secondary mb-1">6ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Géante gazeuse</span>
+              <p class="card-text">Elle est connue pour ses magnifiques anneaux.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 1 433 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=saturne" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=saturne" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Uranus -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab uranus"></div>
+            <div class="card-body">
+              <h5 class="card-title">Uranus</h5>
+              <span class="badge bg-secondary mb-1">7ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Géante de glace</span>
+              <p class="card-text">Une planète glacée qui tourne presque couchée sur le côté.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 2 873 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=uranus" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=uranus" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Neptune -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="kawkab nibtun"></div>
+            <div class="card-body">
+              <h5 class="card-title">Neptune</h5>
+              <span class="badge bg-secondary mb-1">8ème planète</span>
+              <span class="badge bg-warning text-dark mb-2">Géante de glace</span>
+              <p class="card-text">La plus éloignée du Soleil, avec des vents très forts.</p>
+              <p class="small text-secondary mb-0">Distance du Soleil : 4 495 millions de km</p>
+            </div>
+            <!-- This link opens the detail page of the planet.
+                 "?nom=neptune" tells planete.html which planet to show -->
+            <div class="card-footer text-center">
+              <a href="planete.html?nom=neptune" class="btn btn-warning btn-sm">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: WEIGHT CALCULATOR (wazn = weight)
+       The user writes his weight, the function hasibWazn()
+       (js/planetes.js) writes the result inside <div id="natija">.
+       ============================================================ -->
+  <section id="wazn-section" class="khalfiya2 py-5">
+    <div class="container">
+      <h2 class="onwan text-center mb-5">Combien pèses-tu sur les autres planètes ?</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+          <!-- The form: when it is sent, hasibWazn() runs.
+               "return false" stops the page from reloading. -->
+          <form onsubmit="hasibWazn(); return false;" class="mb-4">
+            <label for="wazn" class="form-label">Ton poids sur Terre (en kg)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="wazn" placeholder="Exemple : 60" min="1">
+              <button class="btn btn-warning" type="submit">Calculer</button>
+            </div>
+          </form>
+
+          <!-- The result is written here by JavaScript -->
+          <div id="natija"></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (khitam = the end)
+       3 columns: project name, quick links and credits.
+       text-center on phones, text-md-start on computers.
+       ============================================================ -->
+  <footer id="khitam" class="text-white py-4 mt-5">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-md-4">
+          <strong>Astronomie</strong><br>
+          <small class="text-secondary">Un voyage dans le système solaire et au-delà.</small>
+        </div>
+        <div class="col-md-4">
+          <!-- Quick links to the 4 pages -->
+          <a href="index.html" class="text-white me-3">Accueil</a>
+          <a href="planetes.html" class="text-white me-3">Planètes</a>
+          <a href="univers.html" class="text-white me-3">Univers</a>
+          <a href="contact.html" class="text-white">Contact</a>
+        </div>
+        <div class="col-md-4">
+          <small class="text-secondary">
+            Projet réalisé par Mokhtar Toumi. Textures des planètes : planetpixelemporium.com
+            (via le dépôt threex.planets), usage pédagogique.
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript: needed for the hamburger menu, the tabs and the accordion -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/planetes.js"></script>
+</body>
+</html>

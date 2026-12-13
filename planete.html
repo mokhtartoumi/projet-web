@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Tells the browser this page is written in HTML5 -->
+<!-- data-bs-theme="dark" turns on Bootstrap's dark theme for the whole page -->
+<html lang="fr" data-bs-theme="dark">
+<head>
+  <!-- Allows the page to display text correctly (accents, etc.) -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Short description used by search engines like Google -->
+  <meta name="description" content="Détails sur une planète du système solaire : photo, chiffres clés et faits surprenants.">
+  <!-- The title shown in the browser tab -->
+  <title>Planète - Astronomie</title>
+
+  <!-- Bootstrap CSS (local file): ready-made styles -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Our own CSS. It comes AFTER Bootstrap so it can override it. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR (qa2ima = menu)
+       Same menu on every page. The link of the current page has the
+       class "active" so it is highlighted.
+       It stays fixed at the top while scrolling (fixed-top).
+       On phones it turns into a hamburger button.
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Astronomie</a>
+
+      <!-- Hamburger button, only visible on small screens.
+           It opens/closes the element with id="qa2ima" -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qa2ima">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- The links list. This part collapses on phones -->
+      <div class="collapse navbar-collapse" id="qa2ima">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="planetes.html">Planètes</a></li>
+          <li class="nav-item"><a class="nav-link" href="univers.html">Univers</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       DETAIL PAGE OF ONE PLANET
+       The empty places (id="...") are filled by js/planete.js
+       with the data of the planet chosen in the link.
+       ============================================================ -->
+  <main class="container py-5">
+
+    <!-- Error message: shown only if the name in the link is wrong -->
+    <div id="erreur" class="d-none text-center py-5">
+      <h1>Planète introuvable</h1>
+      <p>Cette planète n'existe pas.</p>
+      <a href="planetes.html" class="btn btn-warning">Retour aux planètes</a>
+    </div>
+
+    <div id="contenu">
+
+      <!-- Breadcrumb: shows where we are (Bootstrap component) -->
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="planetes.html">Planètes</a></li>
+          <li class="breadcrumb-item active" id="fil-nom">Planète</li>
+        </ol>
+      </nav>
+
+      <div class="row align-items-center g-5">
+
+        <!-- Left column: the big planet picture -->
+        <div class="col-lg-5 text-center">
+          <div id="kawkab-sura" class="kawkab kawkab-kabir"></div>
+        </div>
+
+        <!-- Right column: name, description and data -->
+        <div class="col-lg-7">
+          <span id="naw3" class="badge bg-warning text-dark mb-2">Type</span>
+          <h1 id="esm" class="fw-bold">Nom</h1>
+          <p id="ordre" class="text-secondary">Ordre</p>
+          <p id="wasf" class="lead">Description</p>
+
+          <!-- Key data: the list is filled by JavaScript -->
+          <ul id="tafasil" class="list-group mb-4"></ul>
+        </div>
+      </div>
+
+      <!-- Fun fact and mission -->
+      <div class="row g-4 mt-2">
+        <div class="col-md-6">
+          <div class="alert alert-warning mb-0 h-100">
+            <h5 class="alert-heading">Le savais-tu ?</h5>
+            <span id="fait">Fait</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="alert alert-info mb-0 h-100">
+            <h5 class="alert-heading">Exploration</h5>
+            <span id="mouhima">Mission</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previous / next planet buttons (links are set by JavaScript) -->
+      <div class="d-flex justify-content-between mt-5">
+        <a id="sabiq" href="#" class="btn btn-outline-light">Précédente</a>
+        <a href="planetes.html" class="btn btn-outline-warning">Toutes les planètes</a>
+        <a id="tali" href="#" class="btn btn-outline-light">Suivante</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER (khitam = the end)
+       3 columns: project name, quick links and credits.
+       text-center on phones, text-md-start on computers.
+       ============================================================ -->
+  <footer id="khitam" class="text-white py-4 mt-5">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-md-4">
+          <strong>Astronomie</strong><br>
+          <small class="text-secondary">Un voyage dans le système solaire et au-delà.</small>
+        </div>
+        <div class="col-md-4">
+          <!-- Quick links to the 4 pages -->
+          <a href="index.html" class="text-white me-3">Accueil</a>
+          <a href="planetes.html" class="text-white me-3">Planètes</a>
+          <a href="univers.html" class="text-white me-3">Univers</a>
+          <a href="contact.html" class="text-white">Contact</a>
+        </div>
+        <div class="col-md-4">
+          <small class="text-secondary">
+            Projet réalisé par Mokhtar Toumi. Textures des planètes : planetpixelemporium.com
+            (via le dépôt threex.planets), usage pédagogique.
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript: needed for the hamburger menu, the tabs and the accordion -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/planete.js"></script>
+</body>
+</html>

@@ -1,30 +1,85 @@
 <!DOCTYPE html>
 <!-- Tells the browser this page is written in HTML5 -->
-<html lang="fr">
+<!-- data-bs-theme="dark" turns on Bootstrap's dark theme for the whole page -->
+<html lang="fr" data-bs-theme="dark">
 <head>
   <!-- Allows the page to display text correctly (accents, etc.) -->
   <meta charset="UTF-8">
   <!-- Makes the page fit phone screens (responsive) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Short description used by search engines like Google -->
+  <meta name="description" content="Découvre l'astronomie : les planètes du système solaire, le Soleil, la Lune, les étoiles et les galaxies.">
   <!-- The title shown in the browser tab -->
-  <title>Astronomie - Les bases</title>
+  <title>Astronomie - Accueil</title>
 
-  <!-- Link to Bootstrap CSS (local file). It gives us ready-made styles. -->
+  <!-- Bootstrap CSS (local file): ready-made styles -->
   <link rel="stylesheet" href="css/bootstrap.min.css">
-  <!-- Link to our own CSS. It comes AFTER Bootstrap so it can override it. -->
+  <!-- Our own CSS. It comes AFTER Bootstrap so it can override it. -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ============================================================
-       SECTION 1: NAVBAR (qa2ima = menu)
-       The menu at the top. It stays fixed while scrolling.
-       On phones it turns into a button (hamburger menu).
+       INTRO SCREEN (a joke)
+       Full screen layer with 3 steps, controlled by js/accueil.js:
+       step 1 = a fake portfolio page
+       step 2 = the teacher said NO portfolio
+       step 3 = loading of the real project
+       Only one step is visible at a time (the others have "d-none").
+       The attribute data-etape tells the CSS which step is shown.
        ============================================================ -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div id="intro" data-etape="1">
+
+    <!-- STEP 1: fake portfolio -->
+    <div id="etape1" class="text-center px-3">
+      <p class="small text-uppercase mb-5">Portfolio &nbsp;|&nbsp; À propos &nbsp;|&nbsp; Compétences &nbsp;|&nbsp; Contact</p>
+      <div class="avatar mx-auto mb-4">MT</div>
+      <h1 class="fw-bold">Salut, je suis <span class="text-primary">Mokhtar Toumi</span></h1>
+      <p class="lead">Développeur web &amp; designer créatif</p>
+      <button class="btn btn-primary btn-lg mt-2">Voir mes projets</button>
+      <p class="small mt-5 mb-0">&copy; Mokhtar Toumi - Portfolio</p>
+    </div>
+
+    <!-- STEP 2: the teacher said no -->
+    <div id="etape2" class="d-none text-center px-3">
+      <h1 class="fw-bold text-warning">Attends...</h1>
+      <p class="fs-4 mb-1">Le prof a dit : <strong>PAS de portfolio</strong>.</p>
+      <p class="fs-5 text-secondary">Suppression du portfolio en cours...</p>
+    </div>
+
+    <!-- STEP 3: loading of the real project -->
+    <div id="etape3" class="d-none text-center px-3">
+      <p class="text-secondary mb-1">Mokhtar Toumi présente</p>
+      <h1 class="fw-bold">Astronomie</h1>
+      <!-- Bootstrap progress bar. The CSS class "tamla2" fills it in 1.5 seconds -->
+      <div class="progress mx-auto mt-4" style="width: 260px;">
+        <div class="progress-bar bg-warning tamla2"></div>
+      </div>
+      <p class="small text-secondary mt-2">Chargement du vrai projet...</p>
+    </div>
+
+    <!-- Button to skip the intro (always visible) -->
+    <button class="btn btn-outline-secondary btn-sm passer" onclick="sakkirIntro()">Passer l'intro</button>
+  </div>
+  <!-- If the intro was already seen in this visit, we remove it right away -->
+  <script>
+    try {
+      if (sessionStorage.getItem("introVue")) {
+        document.getElementById("intro").remove();
+      }
+    } catch (erreur) {}
+  </script>
+
+  <!-- ============================================================
+       NAVBAR (qa2ima = menu)
+       Same menu on every page. The link of the current page has the
+       class "active" so it is highlighted.
+       It stays fixed at the top while scrolling (fixed-top).
+       On phones it turns into a hamburger button.
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-      <!-- Website name. Clicking it goes back to the top (#bidaya) -->
-      <a class="navbar-brand" href="#bidaya">Astronomie</a>
+      <a class="navbar-brand fw-bold" href="index.html">Astronomie</a>
 
       <!-- Hamburger button, only visible on small screens.
            It opens/closes the element with id="qa2ima" -->
@@ -32,166 +87,113 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- The links list. This is the part that collapses on phones -->
+      <!-- The links list. This part collapses on phones -->
       <div class="collapse navbar-collapse" id="qa2ima">
         <ul class="navbar-nav ms-auto">
-          <!-- Each link scrolls to the section that has the same id (#) -->
-          <li class="nav-item"><a class="nav-link" href="#bidaya">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#taarif">C'est quoi ?</a></li>
-          <li class="nav-item"><a class="nav-link" href="#kawakeb">Les planètes</a></li>
-          <li class="nav-item"><a class="nav-link" href="#hal-taalam">Infos</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="planetes.html">Planètes</a></li>
+          <li class="nav-item"><a class="nav-link" href="univers.html">Univers</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <!-- ============================================================
-       SECTION 2: HEADER (bidaya = beginning)
-       The big welcome area with the title and a button.
-       The class "wajiha" (= front page) is defined in style.css
+       SECTION 1: HEADER (bidaya = beginning)
+       Text on the left, a big spinning Earth on the right.
+       row + col-lg-6 = 2 columns on computers, stacked on phones.
        ============================================================ -->
-  <header id="bidaya" class="wajiha text-center text-white">
+  <header id="bidaya" class="wajiha text-white">
     <div class="container">
-      <h1>Découvre l'astronomie</h1>
-      <p class="lead">Le Soleil, les planètes, la Lune et les étoiles</p>
-      <!-- Button that scrolls down to the planets section (#kawakeb) -->
-      <a href="#kawakeb" class="btn btn-warning btn-lg">Voir les planètes</a>
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 text-center text-lg-start">
+          <p class="text-warning text-uppercase fw-bold mb-2">Bienvenue dans l'espace</p>
+          <h1>Voyage au cœur de l'univers</h1>
+          <p class="lead mb-4">
+            Explore les planètes du système solaire, découvre leurs secrets
+            et apprends comment fonctionne l'univers.
+          </p>
+          <a href="planetes.html" class="btn btn-warning btn-lg me-2 mb-2">Explorer les planètes</a>
+          <!-- This button calls the function planeteHasard() in js/accueil.js -->
+          <button class="btn btn-outline-light btn-lg mb-2" onclick="planeteHasard()">Surprends-moi !</button>
+        </div>
+
+        <div class="col-lg-6">
+          <!-- The Earth: "kawkab" = circle, "kawkab-kabir" = big, "ard" = the Earth picture -->
+          <div class="kawkab kawkab-kabir ard"></div>
+        </div>
+
+      </div>
     </div>
   </header>
 
   <!-- ============================================================
-       SECTION 3: DEFINITION (taarif = definition)
-       Explains what astronomy is.
-       Uses Bootstrap grid: 2 columns side by side (stacked on phones).
+       SECTION 2: KEY NUMBERS (arqam = numbers)
+       col-6 = 2 boxes per row on phones, col-md-3 = 4 per row on computers.
        ============================================================ -->
-  <section id="taarif" class="py-5">
+  <section id="arqam" class="arqam py-5 text-white text-center">
     <div class="container">
-      <h2 class="text-center mb-4">C'est quoi l'astronomie ?</h2>
-      <div class="row">
-
-        <!-- Left column: text (half of the row) -->
-        <div class="col-md-6">
-          <p>
-            L'astronomie est la science qui étudie l'espace : les planètes,
-            les étoiles, les galaxies et tout ce qui se trouve en dehors de la Terre.
-          </p>
-          <p>
-            Notre système solaire est formé d'une étoile, le Soleil,
-            et de 8 planètes qui tournent autour de lui.
-          </p>
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <div class="raqm-kabir">8</div>
+          <p class="mb-0">Planètes</p>
         </div>
-
-        <!-- Right column: a styled list with key points -->
-        <div class="col-md-6">
-          <ul class="list-group">
-            <li class="list-group-item">Une étoile : le Soleil</li>
-            <li class="list-group-item">8 planètes</li>
-            <li class="list-group-item">Des lunes, des astéroïdes et des comètes</li>
-          </ul>
+        <div class="col-6 col-md-3">
+          <div class="raqm-kabir">4,6 Md</div>
+          <p class="mb-0">Années d'existence du système solaire</p>
         </div>
-
+        <div class="col-6 col-md-3">
+          <div class="raqm-kabir">150 M</div>
+          <p class="mb-0">Km entre la Terre et le Soleil</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="raqm-kabir">8 min</div>
+          <p class="mb-0">Pour que la lumière du Soleil arrive</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 4: PLANETS (kawakeb = planets)
-       One Bootstrap card for each planet.
-       col-md-6 = 2 cards per row on medium screens
-       col-lg-3 = 4 cards per row on large screens
-       The colored circle is made with our own CSS (class "kawkab" = planet).
-       To add a planet: copy one block, change name, text and color class.
+       SECTION 3: WHAT DO YOU WANT TO EXPLORE?
+       3 cards. Each card is a link to another page of the site.
        ============================================================ -->
-  <section id="kawakeb" class="py-5 bg-light">
+  <section id="istikshaf" class="py-5">
     <div class="container">
-      <h2 class="text-center mb-4">Les 8 planètes</h2>
-      <!-- g-4 adds space between the cards -->
+      <h2 class="onwan text-center mb-5">Que veux-tu explorer ?</h2>
       <div class="row g-4">
 
-        <!-- Card: Mercury (atarid) -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card h-100 text-center">
-            <div class="kawkab atarid"></div>
-            <div class="card-body">
-              <h5 class="card-title">Mercure</h5>
-              <p class="card-text">La plus proche du Soleil et la plus petite planète.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Venus (zohra) -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card h-100 text-center">
-            <div class="kawkab zohra"></div>
-            <div class="card-body">
-              <h5 class="card-title">Vénus</h5>
-              <p class="card-text">La plus chaude des planètes à cause de son atmosphère épaisse.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Earth (ard) -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card h-100 text-center">
-            <div class="kawkab ard"></div>
-            <div class="card-body">
-              <h5 class="card-title">Terre</h5>
-              <p class="card-text">Notre planète, la seule où on connaît la vie.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Mars (mirrikh) -->
-        <div class="col-md-6 col-lg-3">
+        <div class="col-md-4">
           <div class="card h-100 text-center">
             <div class="kawkab mirrikh"></div>
             <div class="card-body">
-              <h5 class="card-title">Mars</h5>
-              <p class="card-text">La planète rouge, couverte de poussière d'oxyde de fer.</p>
+              <h5 class="card-title">Les 8 planètes</h5>
+              <p class="card-text">Clique sur une planète pour voir sa photo, ses chiffres et ses secrets.</p>
+              <a href="planetes.html" class="btn btn-warning">Voir les planètes</a>
             </div>
           </div>
         </div>
 
-        <!-- Card: Jupiter (mushtari) -->
-        <div class="col-md-6 col-lg-3">
+        <div class="col-md-4">
           <div class="card h-100 text-center">
-            <div class="kawkab mushtari"></div>
+            <div class="kawkab qamar"></div>
             <div class="card-body">
-              <h5 class="card-title">Jupiter</h5>
-              <p class="card-text">La plus grande planète du système solaire.</p>
+              <h5 class="card-title">Soleil, Lune et étoiles</h5>
+              <p class="card-text">Découvre notre étoile, notre satellite et les galaxies lointaines.</p>
+              <a href="univers.html" class="btn btn-warning">Découvrir l'univers</a>
             </div>
           </div>
         </div>
 
-        <!-- Card: Saturn (zohal) -->
-        <div class="col-md-6 col-lg-3">
+        <div class="col-md-4">
           <div class="card h-100 text-center">
             <div class="kawkab zohal"></div>
             <div class="card-body">
-              <h5 class="card-title">Saturne</h5>
-              <p class="card-text">Elle est connue pour ses magnifiques anneaux.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Uranus (uranus) -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card h-100 text-center">
-            <div class="kawkab uranus"></div>
-            <div class="card-body">
-              <h5 class="card-title">Uranus</h5>
-              <p class="card-text">Une planète glacée qui tourne presque couchée sur le côté.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Neptune (nibtun) -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card h-100 text-center">
-            <div class="kawkab nibtun"></div>
-            <div class="card-body">
-              <h5 class="card-title">Neptune</h5>
-              <p class="card-text">La plus éloignée du Soleil, avec des vents très forts.</p>
+              <h5 class="card-title">Une question ?</h5>
+              <p class="card-text">Écris-nous un message, on te répond (presque) à la vitesse de la lumière.</p>
+              <a href="contact.html" class="btn btn-warning">Nous contacter</a>
             </div>
           </div>
         </div>
@@ -201,36 +203,51 @@
   </section>
 
   <!-- ============================================================
-       SECTION 5: "DID YOU KNOW?" (hal-taalam = did you know)
-       A text + a button. When the button is clicked, the JavaScript
-       function aridMaalouma() (in js/script.js) changes the text
-       inside the <p id="maalouma"> with a random space fact.
+       SECTION 4: "DID YOU KNOW?" (hal-taalam = did you know)
+       When the button is clicked, the function aridMaalouma()
+       (js/accueil.js) changes the text of <p id="maalouma">.
        ============================================================ -->
-  <section id="hal-taalam" class="py-5">
+  <section id="hal-taalam" class="khalfiya2 py-5">
     <div class="container text-center">
-      <h2 class="mb-4">Le savais-tu ?</h2>
-      <!-- This text is replaced by JavaScript. The id "maalouma" (= information)
-           is how JS finds it -->
+      <h2 class="onwan mb-5">Le savais-tu ?</h2>
       <p id="maalouma" class="fs-5">Clique sur le bouton pour découvrir un fait.</p>
-      <!-- onclick calls the JavaScript function when the button is clicked -->
-      <button class="btn btn-dark" onclick="aridMaalouma()">Un autre fait</button>
+      <button class="btn btn-warning" onclick="aridMaalouma()">Un autre fait</button>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 6: FOOTER (khitam = the end)
-       The dark bar at the bottom of the page.
+       FOOTER (khitam = the end)
+       3 columns: project name, quick links and credits.
+       text-center on phones, text-md-start on computers.
        ============================================================ -->
-  <footer id="khitam" class="bg-dark text-white text-center py-3">
-    <p class="mb-0">Projet WEB Mokhtar Toumi</p>
+  <footer id="khitam" class="text-white py-4 mt-5">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-md-4">
+          <strong>Astronomie</strong><br>
+          <small class="text-secondary">Un voyage dans le système solaire et au-delà.</small>
+        </div>
+        <div class="col-md-4">
+          <!-- Quick links to the 4 pages -->
+          <a href="index.html" class="text-white me-3">Accueil</a>
+          <a href="planetes.html" class="text-white me-3">Planètes</a>
+          <a href="univers.html" class="text-white me-3">Univers</a>
+          <a href="contact.html" class="text-white">Contact</a>
+        </div>
+        <div class="col-md-4">
+          <small class="text-secondary">
+            Projet réalisé par Mokhtar Toumi. Textures des planètes : planetpixelemporium.com
+            (via le dépôt threex.planets), usage pédagogique.
+          </small>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <!-- ============================================================
-       SCRIPTS (at the end so the page loads first)
-       ============================================================ -->
-  <!-- Bootstrap JavaScript: needed for the hamburger menu to work -->
+  <!-- Bootstrap JavaScript: needed for the hamburger menu, the tabs and the accordion -->
   <script src="js/bootstrap.bundle.min.js"></script>
-  <!-- Our own JavaScript: contains the aridMaalouma() function -->
-  <script src="js/script.js"></script>
+  <!-- data.js = the planets data, accueil.js = intro + buttons of this page -->
+  <script src="js/data.js"></script>
+  <script src="js/accueil.js"></script>
 </body>
 </html>

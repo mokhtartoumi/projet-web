@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!-- Tells the browser this page is written in HTML5 -->
+<!-- data-bs-theme="dark" turns on Bootstrap's dark theme for the whole page -->
+<html lang="fr" data-bs-theme="dark">
+<head>
+  <!-- Allows the page to display text correctly (accents, etc.) -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Short description used by search engines like Google -->
+  <meta name="description" content="Le Soleil, la Lune, les étoiles et les galaxies : découvre ce qu'il y a au-delà des planètes.">
+  <!-- The title shown in the browser tab -->
+  <title>L'univers - Astronomie</title>
+
+  <!-- Bootstrap CSS (local file): ready-made styles -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Our own CSS. It comes AFTER Bootstrap so it can override it. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR (qa2ima = menu)
+       Same menu on every page. The link of the current page has the
+       class "active" so it is highlighted.
+       It stays fixed at the top while scrolling (fixed-top).
+       On phones it turns into a hamburger button.
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Astronomie</a>
+
+      <!-- Hamburger button, only visible on small screens.
+           It opens/closes the element with id="qa2ima" -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qa2ima">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- The links list. This part collapses on phones -->
+      <div class="collapse navbar-collapse" id="qa2ima">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="planetes.html">Planètes</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="univers.html">Univers</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PAGE HEADER (wajiha-sghira = small front page)
+       Title of the page on top of the stars picture.
+       ============================================================ -->
+  <header class="wajiha-sghira text-center text-white">
+    <div class="container">
+      <h1 class="fw-bold">L'univers</h1>
+      <p class="lead mb-0">Le Soleil, la Lune, les étoiles et les galaxies.</p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION 1: TABS (Bootstrap "nav-pills" + "tab-content")
+       Each button (data-bs-target="#tab-...") shows the matching
+       panel (id="tab-..."). It works with bootstrap.bundle.min.js.
+       ============================================================ -->
+  <section id="ajram" class="py-5">
+    <div class="container">
+
+      <ul class="nav nav-pills justify-content-center mb-5" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-shams" type="button" role="tab">Le Soleil</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-qamar" type="button" role="tab">La Lune</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-nujum" type="button" role="tab">Les étoiles</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-majarrat" type="button" role="tab">Les galaxies</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+
+        <!-- TAB 1: THE SUN -->
+        <div class="tab-pane fade show active" id="tab-shams" role="tabpanel">
+          <div class="row align-items-center g-5">
+            <div class="col-md-5 text-center">
+              <div class="kawkab kawkab-kabir shams"></div>
+            </div>
+            <div class="col-md-7">
+              <h2 class="fw-bold">Le Soleil</h2>
+              <p class="lead">Notre étoile. Il donne la lumière et la chaleur qui rendent la vie possible sur Terre.</p>
+              <ul>
+                <li>Âge : environ 4,6 milliards d'années.</li>
+                <li>Température : environ 5 500 °C en surface et 15 millions de °C au centre.</li>
+                <li>Il contient 99,8 % de toute la masse du système solaire.</li>
+                <li>Environ 1,3 million de Terres pourraient rentrer dedans.</li>
+              </ul>
+              <div class="alert alert-danger">Ne regarde jamais le Soleil directement, même avec des lunettes de soleil.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: THE MOON -->
+        <div class="tab-pane fade" id="tab-qamar" role="tabpanel">
+          <div class="row align-items-center g-5">
+            <div class="col-md-5 text-center">
+              <div class="kawkab kawkab-kabir qamar"></div>
+            </div>
+            <div class="col-md-7">
+              <h2 class="fw-bold">La Lune</h2>
+              <p class="lead">Le seul satellite naturel de la Terre. Elle tourne autour de nous et provoque les marées.</p>
+              <ul>
+                <li>Distance : environ 384 400 km de la Terre.</li>
+                <li>Diamètre : 3 474 km, un peu plus d'un quart de celui de la Terre.</li>
+                <li>Elle montre toujours la même face vers nous.</li>
+                <li>Les phases (nouvelle lune, pleine lune...) se répètent tous les 29,5 jours.</li>
+                <li>12 humains ont marché dessus entre 1969 et 1972.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: THE STARS -->
+        <div class="tab-pane fade" id="tab-nujum" role="tabpanel">
+          <h2 class="fw-bold text-center">Les étoiles</h2>
+          <p class="lead text-center mb-4">
+            Les étoiles sont d'énormes boules de gaz qui produisent leur propre lumière.
+            Le Soleil est l'une d'entre elles. Voici la vie d'une étoile :
+          </p>
+          <div class="row g-3 text-center mb-4">
+            <div class="col-6 col-md-3"><div class="card card-thabit h-100"><div class="card-body"><span class="badge bg-warning text-dark mb-2">1</span><h5>Nébuleuse</h5><p class="small mb-0">Un nuage de gaz et de poussière où l'étoile naît.</p></div></div></div>
+            <div class="col-6 col-md-3"><div class="card card-thabit h-100"><div class="card-body"><span class="badge bg-warning text-dark mb-2">2</span><h5>Étoile</h5><p class="small mb-0">Elle brille pendant des millions ou des milliards d'années.</p></div></div></div>
+            <div class="col-6 col-md-3"><div class="card card-thabit h-100"><div class="card-body"><span class="badge bg-warning text-dark mb-2">3</span><h5>Géante rouge</h5><p class="small mb-0">Elle gonfle quand son carburant s'épuise.</p></div></div></div>
+            <div class="col-6 col-md-3"><div class="card card-thabit h-100"><div class="card-body"><span class="badge bg-warning text-dark mb-2">4</span><h5>La fin</h5><p class="small mb-0">Naine blanche, ou explosion en supernova pour les plus grosses.</p></div></div></div>
+          </div>
+          <p class="text-center">
+            L'étoile la plus proche du Soleil, Proxima du Centaure, est à 4,2 années-lumière.
+            Une année-lumière est la distance parcourue par la lumière en un an :
+            environ 9 460 milliards de km.
+          </p>
+        </div>
+
+        <!-- TAB 4: GALAXIES -->
+        <div class="tab-pane fade" id="tab-majarrat" role="tabpanel">
+          <h2 class="fw-bold text-center">Les galaxies</h2>
+          <p class="lead text-center mb-4">
+            Une galaxie est un immense groupe d'étoiles, de gaz et de poussière
+            tenu ensemble par la gravité.
+          </p>
+          <div class="row g-4">
+            <div class="col-md-4"><div class="card card-thabit h-100"><div class="card-body"><h5 class="card-title">La Voie lactée</h5><p class="card-text">Notre galaxie, en forme de spirale. Elle contient plus de 100 milliards d'étoiles, dont le Soleil.</p></div></div></div>
+            <div class="col-md-4"><div class="card card-thabit h-100"><div class="card-body"><h5 class="card-title">Andromède</h5><p class="card-text">La grande galaxie la plus proche, à 2,5 millions d'années-lumière. Elle se rapproche de nous.</p></div></div></div>
+            <div class="col-md-4"><div class="card card-thabit h-100"><div class="card-body"><h5 class="card-title">L'univers</h5><p class="card-text">Il a environ 13,8 milliards d'années et contient des centaines de milliards de galaxies.</p></div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: TIMELINE OF SPACE EXPLORATION
+       A Bootstrap list-group with a badge (the year) on each line.
+       ============================================================ -->
+  <section id="tarikh" class="khalfiya2 py-5">
+    <div class="container">
+      <h2 class="onwan text-center mb-5">L'exploration spatiale</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <ul class="list-group">
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">1957</span>
+          <span>Spoutnik 1 : le premier satellite artificiel est lancé.</span>
+        </li>
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">1961</span>
+          <span>Youri Gagarine devient le premier humain dans l'espace.</span>
+        </li>
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">1969</span>
+          <span>Apollo 11 : Neil Armstrong et Buzz Aldrin marchent sur la Lune.</span>
+        </li>
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">1977</span>
+          <span>Lancement des sondes Voyager 1 et 2 pour explorer les planètes géantes.</span>
+        </li>
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">1990</span>
+          <span>Le télescope spatial Hubble est mis en orbite.</span>
+        </li>
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">2012</span>
+          <span>Voyager 1 devient le premier objet humain à entrer dans l'espace interstellaire.</span>
+        </li>
+        <li class="list-group-item d-flex align-items-center">
+          <span class="badge bg-warning text-dark me-3 sana">2021</span>
+          <span>Lancement du télescope James Webb et arrivée du rover Perseverance sur Mars.</span>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (khitam = the end)
+       3 columns: project name, quick links and credits.
+       text-center on phones, text-md-start on computers.
+       ============================================================ -->
+  <footer id="khitam" class="text-white py-4 mt-5">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-md-4">
+          <strong>Astronomie</strong><br>
+          <small class="text-secondary">Un voyage dans le système solaire et au-delà.</small>
+        </div>
+        <div class="col-md-4">
+          <!-- Quick links to the 4 pages -->
+          <a href="index.html" class="text-white me-3">Accueil</a>
+          <a href="planetes.html" class="text-white me-3">Planètes</a>
+          <a href="univers.html" class="text-white me-3">Univers</a>
+          <a href="contact.html" class="text-white">Contact</a>
+        </div>
+        <div class="col-md-4">
+          <small class="text-secondary">
+            Projet réalisé par Mokhtar Toumi. Textures des planètes : planetpixelemporium.com
+            (via le dépôt threex.planets), usage pédagogique.
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript: needed for the hamburger menu, the tabs and the accordion -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
